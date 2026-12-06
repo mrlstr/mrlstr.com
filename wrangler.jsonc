@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mrlstr-site",
+  "main": "worker/index.ts",
+  "account_id": "0d312085ad5deb57410b6514ea94d191",
+  "compatibility_date": "2026-12-06",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "mrlstr.com", "custom_domain": true },
+    { "pattern": "www.mrlstr.com", "custom_domain": true },
+    { "pattern": "docs.mrlstr.com", "custom_domain": true }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "mrlstr-site",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "astro dev --config astro.marketing.config.mjs",
+    "dev:docs": "astro dev",
+    "sync-docs": "node scripts/sync-docs.mjs",
+    "check": "astro check",
+    "test": "node --test scripts/*.test.mjs worker/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "private": true,
+  "packageManager": "pnpm@11.23.0",
+  "dependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3",
+    "wrangler": "4.171.0"
+  }
+}

@@ -1,0 +1,59 @@
+# Mr. Lister website
+
+Marketing and documentation for [Mr. Lister](https://github.com/mrlstr/mrlstr),
+currently at the M0 scaffold stage. Astro builds static HTML and Starlight docs.
+One Cloudflare Worker serves the assets, not Cloudflare Pages.
+
+## Run locally
+
+Use Node Active LTS (`.nvmrc`: `lts/*`, Node 26 or later) and pnpm 11.23.0.
+
+```text
+pnpm install --frozen-lockfile
+pnpm sync-docs
+pnpm check
+pnpm test
+pnpm dev
+pnpm dev:docs
+pnpm build
+pnpm exec wrangler deploy --dry-run
+pnpm audit --audit-level high
+```
+
+The marketing development server serves `/`; the docs server serves `/docs`.
+The build runs both Astro configurations into `dist/`, with Starlight's base
+set to `/docs`. TypeScript 6.0.3 is the latest release supported by Astro check.
+Astro 7.4.14 explicitly rejects the latest stable TypeScript 7.0.2 for
+`astro check`. Advance the compiler when Astro diagnostics support it.
+
+## App-owned documentation
+
+`scripts/sync-docs.mjs` copies all `docs/**/*.md`, plus `README.md` and
+`GLOSSARY.md`, from the sibling `../mrlstr-app` repository into
+`src/content/docs/`. Set `MRLSTR_APP_DIR` to use another local checkout.
+In CI, or if the sibling is absent, it clones
+`https://github.com/mrlstr/mrlstr` at depth 1 into a temporary directory.
+Existing frontmatter and all source content are unchanged; missing frontmatter
+gets a Starlight title from the first H1. Generated Markdown is ignored by Git.
+The site owns only the docs landing page, `index.mdx`.
+Edit app docs in `mrlstr/mrlstr`, then rebuild this site to publish updates.
+A compatible SHA-256-capable Git installation is required for CI clones.
+
+## Workers Builds
+
+Connect this public repository to Workers Builds in the Cloudflare dashboard,
+account `0d312085ad5deb57410b6514ea94d191`. Use `pnpm build` as the build command
+and `pnpm exec wrangler deploy` as the deploy command. The checked-in Worker is
+`mrlstr-site`, with static assets bound as `ASSETS`. Custom domains are
+`mrlstr.com`, `www.mrlstr.com`, and `docs.mrlstr.com`. The Worker redirects
+`www` to the canonical host and `docs.mrlstr.com` to `mrlstr.com/docs`, preserving
+paths and queries. No deployment is performed by GitHub CI.
+
+Enable Cloudflare Web Analytics in the dashboard if desired; no analytics
+token, cookies, or tracking scripts are bundled in the site.
+
+## Licence
+
+Site code is MIT, copyright 2026 Will Hall. Marketing copy, logos, and brand
+assets are excluded; see `NOTICE.md`. Imported app documentation retains its
+source licence from `mrlstr/mrlstr`; this site does not relicense it.

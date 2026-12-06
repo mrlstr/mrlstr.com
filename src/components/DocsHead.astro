@@ -1,0 +1,9 @@
+---
+// Keep Starlight's metadata without adding a separate image asset.
+const head = Astro.locals.starlightRoute.head.filter(
+  ({ tag, attrs }) => !(tag === 'link' && String(attrs?.rel).split(' ').includes('icon')),
+);
+---
+{head.map(({ tag: Tag, attrs, content }) => (
+  <Tag {...attrs} set:html={content} />
+))}
