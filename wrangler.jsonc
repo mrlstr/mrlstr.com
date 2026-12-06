@@ -4,6 +4,9 @@
   "main": "worker/index.ts",
   "account_id": "0d312085ad5deb57410b6514ea94d191",
   "compatibility_date": "2026-12-06",
+  // Custom domains serve production; workers.dev stays off, but preview URLs for PR version uploads need it allowed.
+  "workers_dev": false,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
