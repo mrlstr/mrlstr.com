@@ -1,9 +1,10 @@
 ---
-// Keep Starlight's metadata without adding a separate image asset.
-const head = Astro.locals.starlightRoute.head.filter(
-  ({ tag, attrs }) => !(tag === 'link' && String(attrs?.rel).split(' ').includes('icon')),
-);
+// Preserve Starlight's configured favicon and page metadata.
+const head = Astro.locals.starlightRoute.head;
 ---
 {head.map(({ tag: Tag, attrs, content }) => (
   <Tag {...attrs} set:html={content} />
 ))}
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+<meta property="og:image" content="https://mrlstr.com/brand/og.png" />
+<meta property="og:image:alt" content="Mr. Lister wordmark on cream" />

@@ -1,11 +1,72 @@
+@import './fonts.css';
+
 :root {
-  --sl-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --sl-color-accent-low: #172e28;
-  --sl-color-accent: #31785f;
-  --sl-color-accent-high: #a6d9c2;
+  --sl-font: var(--font-body);
+  --sl-font-mono: var(--font-code);
+  --sl-color-white: #F7ECD7;
+  --sl-color-gray-1: #F7ECD7;
+  --sl-color-gray-2: #CBD5E1;
+  --sl-color-gray-3: #94A3B8;
+  --sl-color-gray-4: #64748B;
+  --sl-color-gray-5: #334155;
+  --sl-color-gray-6: #0B1C36;
+  --sl-color-black: #020617;
+  --sl-color-accent-low: #0B1C36;
+  --sl-color-accent: #2DD4BF;
+  --sl-color-accent-high: #2DD4BF;
+  --sl-color-text: #F7ECD7;
+  --sl-color-text-accent: #2DD4BF;
+  --sl-color-text-invert: #020617;
+  --sl-color-bg: #020617;
+  --sl-color-bg-nav: #020617;
+  --sl-color-bg-sidebar: #020617;
+  --sl-color-bg-accent: #2DD4BF;
+  --brand-accent: #2DD4BF;
+  --brand-gold: #FBBF24;
+  --brand-coral: #FB7185;
+  --brand-danger-text: #FB7185;
+  --brand-focus: #2DD4BF;
+  --sl-nav-height: 4.5rem;
 }
 :root[data-theme='light'] {
-  --sl-color-accent-low: #e1f0e8;
-  --sl-color-accent: #31785f;
-  --sl-color-accent-high: #235b45;
+  --sl-color-white: #0B1C36;
+  --sl-color-gray-1: #0B1C36;
+  --sl-color-gray-2: #42526A;
+  --sl-color-gray-3: #42526A;
+  --sl-color-gray-4: #64748B;
+  --sl-color-gray-5: #C6D3CD;
+  --sl-color-gray-6: #F7ECD7;
+  --sl-color-gray-7: #F7ECD7;
+  --sl-color-black: #ffffff;
+  --sl-color-accent-low: #E0F2ED;
+  /* Starlight uses accent for small labels and filled controls: use accessible dark teal. */
+  --sl-color-accent: #0F766E;
+  --sl-color-accent-high: #0F766E;
+  --sl-color-text: #0B1C36;
+  --sl-color-text-accent: #0F766E;
+  --sl-color-text-invert: #ffffff;
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #F7ECD7;
+  --sl-color-bg-sidebar: #ffffff;
+  --sl-color-bg-accent: #0F766E;
+  --brand-accent: #179D87;
+  --brand-gold: #FDBB30;
+  --brand-coral: #F76C5E;
+  --brand-danger-text: #B91C1C;
+  --brand-focus: #0F766E;
 }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+h1 { font-weight: 700; }
+.site-title img {
+  height: 40px;
+  width: auto;
+}
+.site-title {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background: #F7ECD7;
+}
+:focus-visible { outline-color: var(--brand-focus); }
