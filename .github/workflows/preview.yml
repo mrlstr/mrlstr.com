@@ -44,11 +44,24 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           PREVIEW_URL: ${{ steps.upload.outputs.deployment-url }}
-          ALIAS_URL: ${{ steps.upload.outputs.deployment-alias-url }}
+          WRANGLER_OUTPUT: ${{ steps.upload.outputs.command-output }}
+          PREVIEW_ALIAS: pr-${{ github.event.pull_request.number }}
         with:
           script: |
             const marker = '<!-- mrlstr-preview -->';
-            const body = `${marker}\nPreview: ${process.env.ALIAS_URL || process.env.PREVIEW_URL}\n\nVersion URL: ${process.env.PREVIEW_URL}`;
+            const out = process.env.WRANGLER_OUTPUT || '';
+            // wrangler-action only sets deployment-url from its output file; fall back to the wrangler log lines.
+            const versionUrl = process.env.PREVIEW_URL || (out.match(/Version Preview URL:\s*(https?:\/\/\S+)/) || [])[1] || '';
+            const aliasUrl = (out.match(/Version Preview Alias URL:\s*(https?:\/\/\S+)/) || [])[1] || '';
+            const versionId = (out.match(/Worker Version ID:\s*([0-9a-f-]+)/) || [])[1] || 'unknown';
+            const lines = [marker];
+            if (aliasUrl || versionUrl) {
+              lines.push(`Preview: ${aliasUrl || versionUrl}`, '', `Version URL: ${versionUrl || 'not returned'}`);
+            } else {
+              lines.push(`Preview version ${versionId} uploaded, but Wrangler returned no preview URL. Check that preview_urls is enabled for the Worker and that the account has a workers.dev subdomain.`);
+            }
+            lines.push('', `Version ID: ${versionId}`, `Alias: ${process.env.PREVIEW_ALIAS}`);
+            const body = lines.join('\n');
             const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number });
             const existing = comments.find(c => c.body && c.body.startsWith(marker));
             if (existing) await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body });
