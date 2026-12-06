@@ -8,6 +8,14 @@ export default defineConfig({
   outDir: './dist/docs',
   integrations: [starlight({
     title: 'Mr. Lister',
+    favicon: '/favicon-32.png',
+    // A reversed wordmark is a brand backlog item. Keep the raster legible on a cream tile.
+    logo: {
+      light: './public/brand/wordmark-bubble.png',
+      dark: './public/brand/wordmark-bubble.png',
+      alt: 'Mr. Lister',
+      replacesTitle: true,
+    },
     description: 'Documentation for Mr. Lister, currently in development.',
     components: { Head: './src/components/DocsHead.astro' },
     customCss: ['./src/styles/docs.css'],

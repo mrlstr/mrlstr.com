@@ -1,7 +1,7 @@
 ---
 import '../styles/site.css';
 interface Props { title: string; description?: string; }
-const { title, description = 'Lists of anything, co-managed by you and your AI agents. Mr. Lister is in development.' } = Astro.props;
+const { title, description = 'Lists of anything, co-managed by you and paired Agents. Mr. Lister is in development.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -9,30 +9,38 @@ const { title, description = 'Lists of anything, co-managed by you and your AI a
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://mrlstr.com/brand/og.png" />
+    <meta property="og:image:alt" content="Mr. Lister wordmark on cream" />
     <link rel="canonical" href={new URL(Astro.url.pathname, 'https://mrlstr.com')} />
     <title>{title}</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="container">
-      <a class="wordmark" href="/" aria-label="Mr. Lister home">
-        <svg viewBox="0 0 190 36" width="190" height="36" role="img" aria-label="Mr. Lister">
-          <text x="0" y="28" fill="currentColor" font-size="28" font-weight="750" font-family="system-ui, sans-serif">Mr. Lister</text>
-        </svg>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="/docs/">Docs</a>
-        <a href="https://github.com/mrlstr/mrlstr">GitHub</a>
-      </nav>
+    <header>
+      <div class="container header-content">
+        <a class="wordmark" href="/" aria-label="Mr. Lister home">
+          <img src="/brand/wordmark-bubble.png" width="911" height="340" alt="Mr. Lister" />
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="/docs/">Docs</a>
+          <a href="https://github.com/mrlstr/mrlstr">GitHub</a>
+        </nav>
+      </div>
     </header>
-    <main id="main" class="container"><slot /></main>
-    <footer class="container">
-      <span>Mr. Lister · In development</span>
-      <nav aria-label="Footer navigation">
-        <a href="/privacy/">Privacy</a>
-        <a href="/security/">Security</a>
-        <a href="mailto:hello@mrlstr.com">Say hello</a>
-      </nav>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="container footer-content">
+        <span>Mr. Lister · In development</span>
+        <nav aria-label="Footer navigation">
+          <a href="/privacy/">Privacy</a>
+          <a href="/security/">Security</a>
+          <a href="mailto:hello@mrlstr.com">Say hello</a>
+        </nav>
+      </div>
     </footer>
   </body>
 </html>
