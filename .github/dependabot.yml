@@ -7,6 +7,9 @@ updates:
     groups:
       npm:
         patterns: ['*']
+    ignore:
+      # TypeScript is pinned to the 7.1 release candidate; a Dependabot bump would only offer 7.0.x. Remove once 7.1 is stable.
+      - dependency-name: typescript
   - package-ecosystem: github-actions
     directory: /
     schedule:

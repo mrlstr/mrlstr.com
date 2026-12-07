@@ -27,7 +27,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm sync-docs
-      - run: pnpm exec astro check
+      - run: pnpm check
       - run: pnpm test
       - run: pnpm build
       - run: pnpm exec wrangler deploy --dry-run
