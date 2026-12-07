@@ -1,7 +1,12 @@
 name: Deploy
 
+# Runs after the CI workflow finishes on main, and only if it succeeded, so a
+# broken main never reaches production. workflow_dispatch stays as the manual
+# escape hatch and deploys the ref it was started from.
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
@@ -17,20 +22,48 @@ env:
 
 jobs:
   deploy:
+    # workflow_run.branches matches the triggering run's head branch, so a fork PR
+    # from a branch named main would otherwise qualify. Only same-repo push runs deploy.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
     environment: production
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with:
+          # workflow_run checks out the default branch head by default; pin to the commit CI actually passed.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Skip if main has moved on
+        # Concurrency serialises deploys, not commits: an older CI run finishing late
+        # would otherwise roll production back over a newer deploy.
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          tip="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq .object.sha)"
+          if [ "$tip" != "$EXPECTED" ]; then
+            echo "main is at $tip, this run passed CI at $EXPECTED; a newer deploy owns production. Skipping."
+            echo "STALE=1" >> "$GITHUB_ENV"
+          fi
+      - if: env.STALE != '1'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
         with:
           version: 11.23.0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      - if: env.STALE != '1'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+      - if: env.STALE != '1'
+        run: pnpm install --frozen-lockfile
+      - if: env.STALE != '1'
+        run: pnpm build
       - name: Deploy to Cloudflare Workers
+        if: env.STALE != '1'
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
