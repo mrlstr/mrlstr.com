@@ -6,5 +6,5 @@
 - Use the app's GLOSSARY.md terms exactly. M0 is a scaffold; describe planned capabilities as planned, not available.
 - Keep the site static, accessible, and minimal. Use system fonts and one accent colour.
 - Use Node Active LTS, pnpm 11.23.0, pinned node24 actions, and explicit runners.
-- Run frozen install, docs sync, Astro check, tests, build, audit, and Wrangler dry-run before a PR. Do not deploy without authorization.
+- Run frozen install, docs sync, type check (`pnpm check`: tsc with the Astro content mapper), tests, build, audit, and Wrangler dry-run before a PR. Do not deploy without authorization.
 - No em dash characters. Commit bodies explain why and include the Factory co-author trailer.

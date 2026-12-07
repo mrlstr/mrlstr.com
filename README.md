@@ -22,9 +22,9 @@ pnpm audit --audit-level high
 
 The marketing development server serves `/`; the docs server serves `/docs`.
 The build runs both Astro configurations into `dist/`, with Starlight's base
-set to `/docs`. TypeScript 6.0.3 is the latest release supported by Astro check.
-Astro 7.4.14 explicitly rejects the latest stable TypeScript 7.0.2 for
-`astro check`. Advance the compiler when Astro diagnostics support it.
+set to `/docs`. Type checking runs plain `tsc` with `@astrojs/ts-content-mapper`,
+which lets TypeScript 7.1 parse `.astro` files directly; `astro check` is no
+longer used. TypeScript is pinned to the 7.1 release candidate until 7.1 ships.
 
 ## App-owned documentation
 
