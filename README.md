@@ -42,8 +42,10 @@ A compatible SHA-256-capable Git installation is required for CI clones.
 ## Deployment
 
 GitHub Actions deploys, not Workers Builds: Workers Builds cannot clone a
-SHA-256 repository. `deploy.yml` runs on every push to `main` and calls
-`wrangler deploy` through `cloudflare/wrangler-action`. `preview.yml` runs on
+SHA-256 repository. `deploy.yml` runs after the CI workflow succeeds on
+`main` (`workflow_run`), checks out the commit CI passed, and calls
+`wrangler deploy` through `cloudflare/wrangler-action`. A manual
+`workflow_dispatch` redeploys the current `main`. `preview.yml` runs on
 pull requests from this repository, uploads a Worker version, and comments the
 preview URL on the PR; fork PRs build in CI but skip the upload.
 
