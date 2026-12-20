@@ -18,15 +18,15 @@
   "private": true,
   "packageManager": "pnpm@11.23.0",
   "dependencies": {
-    "@astrojs/starlight": "0.43.2",
-    "astro": "^7.4.14"
+    "@astrojs/starlight": "0.43.3",
+    "astro": "^7.5.2"
   },
   "devDependencies": {
-    "@astrojs/ts-content-mapper": "0.2.0",
-    "@fontsource-variable/inter-tight": "^5.3.0",
-    "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/work-sans": "^5.3.0",
+    "@astrojs/ts-content-mapper": "0.2.1",
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/work-sans": "^5.3.1",
     "typescript": "7.1.1-rc",
-    "wrangler": "4.171.0"
+    "wrangler": "4.175.0"
   }
 }
